@@ -2,8 +2,6 @@
 
 A compiled Python dialect that eliminates core sources of CPython overhead — without sacrificing Python's syntax or readability.
 
-TurboPython compiles `.tpy` files to native C via GCC, producing either a shared library (`.so`) callable from Python via `ctypes`, or a standalone executable. New features are strictly opt-in: unannotated code stays valid Python.
-
 This is work in progress. The syntax can still change as we find more things that one could improve.
 
 ## Difference to other existing projects
