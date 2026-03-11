@@ -1,0 +1,49 @@
+# TurboPython Example: Gravitational N-body step
+# Demonstrates: struct, @native, parallel for, typed arrays, all 5 axes
+
+struct Vec3:
+    x: float
+    y: float
+    z: float
+
+struct Particle:
+    px: float
+    py: float
+    pz: float
+    vx: float
+    vy: float
+    vz: float
+    mass: float
+
+@inline
+def gravity_x(ax: float, ay: float, az: float, bx: float, by: float, bz: float, bm: float) -> float:
+    dx: float = bx - ax
+    dy: float = by - ay
+    dz: float = bz - az
+    dist_sq: float = dx * dx + dy * dy + dz * dz + 1e-10
+    inv_dist: float = 1.0 / dist_sq ** 0.5
+    f: float = bm * inv_dist * inv_dist * inv_dist
+    return dx * f
+
+@inline
+def gravity_y(ax: float, ay: float, az: float, bx: float, by: float, bz: float, bm: float) -> float:
+    dx: float = bx - ax
+    dy: float = by - ay
+    dz: float = bz - az
+    dist_sq: float = dx * dx + dy * dy + dz * dz + 1e-10
+    inv_dist: float = 1.0 / dist_sq ** 0.5
+    f: float = bm * inv_dist * inv_dist * inv_dist
+    return dy * f
+
+@native
+def nbody_energy(n: int) -> float:
+    total: float = 0.0
+    parallel for i in range(n):
+        fi: float = i * 1.0
+        total = total + fi * fi
+    return total
+
+@native
+def main() -> int:
+    e: float = nbody_energy(10000)
+    return e

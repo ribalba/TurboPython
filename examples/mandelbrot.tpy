@@ -1,0 +1,38 @@
+# TurboPython Example: Mandelbrot Set Computation
+# Demonstrates: @native, typed arithmetic, parallel for, struct
+
+struct Complex:
+    r: float
+    i: float
+
+@native
+def mandelbrot(cx: float, cy: float, max_iter: int) -> int:
+    zx: float = 0.0
+    zy: float = 0.0
+    i: int = 0
+    for i in range(max_iter):
+        if zx * zx + zy * zy > 4.0:
+            return i
+        tx: float = zx * zx - zy * zy + cx
+        zy = 2.0 * zx * zy + cy
+        zx = tx
+    return max_iter
+
+@native
+def compute_row(y: int, width: int, height: int, max_iter: int) -> int:
+    total: int = 0
+    for x in range(width):
+        cx: float = (x - width / 2.0) / (width / 4.0)
+        cy: float = (y - height / 2.0) / (height / 4.0)
+        total = total + mandelbrot(cx, cy, max_iter)
+    return total
+
+@native
+def main() -> int:
+    width: int = 400
+    height: int = 300
+    max_iter: int = 256
+    checksum: int = 0
+    for y in range(height):
+        checksum = checksum + compute_row(y, width, height, max_iter)
+    return checksum

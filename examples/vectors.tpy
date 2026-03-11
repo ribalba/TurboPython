@@ -1,0 +1,44 @@
+# TurboPython Example: 3D Vector Mathematics
+# Demonstrates: struct (value types), @inline, @native, typed returns
+
+struct Vec3:
+    x: float
+    y: float
+    z: float
+
+@inline
+def vec3_add(a: Vec3, b: Vec3) -> Vec3:
+    return Vec3(a.x + b.x, a.y + b.y, a.z + b.z)
+
+@inline
+def vec3_scale(v: Vec3, s: float) -> Vec3:
+    return Vec3(v.x * s, v.y * s, v.z * s)
+
+@inline
+def vec3_dot(a: Vec3, b: Vec3) -> float:
+    return a.x * b.x + a.y * b.y + a.z * b.z
+
+@native
+def vec3_length(v: Vec3) -> float:
+    return (v.x * v.x + v.y * v.y + v.z * v.z) ** 0.5
+
+@native
+def compute_total_distance(n: int) -> float:
+    total: float = 0.0
+    prev: Vec3 = Vec3(0.0, 0.0, 0.0)
+    for i in range(n):
+        fi: float = i * 0.1
+        curr: Vec3 = Vec3(fi, fi * 2.0, fi * 0.5)
+        diff: Vec3 = vec3_add(curr, vec3_scale(prev, -1.0))
+        total = total + vec3_length(diff)
+        prev = curr
+    return total
+
+@native
+def main() -> int:
+    a: Vec3 = Vec3(1.0, 0.0, 0.0)
+    b: Vec3 = Vec3(0.0, 1.0, 0.0)
+    c: Vec3 = vec3_add(a, b)
+    d: float = vec3_dot(a, b)
+    dist: float = compute_total_distance(10000)
+    return 0

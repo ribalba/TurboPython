@@ -1,0 +1,36 @@
+# TurboPython hello example
+# Demonstrates: @native for arithmetic, @inline for small helpers
+#
+# Compile to shared lib:
+#   python -m turbopython.cli compile examples/hello.tpy
+#
+# Compile to executable:
+#   python -m turbopython.cli compile examples/hello.tpy --exe
+#   ./examples/hello
+
+@native
+def fib(n: int) -> int128:
+    a: int128 = 0
+    b: int128 = 1
+    for i in range(n):
+        tmp: int128 = a + b
+        a = b
+        b = tmp
+    return a
+
+@native
+def fib_sum(limit: int) -> int128:
+    """Sum of fib(0)..fib(limit-1) — exercises repeated calls in native code."""
+    total: int128 = 0
+    for i in range(limit):
+        total = total + fib(i)
+    return total
+
+@native
+def fib_sum_lo(limit: int) -> int:
+    """Low 64 bits of fib_sum — used for ctypes-compatible checksum."""
+    return fib_sum(limit)
+
+@native
+def main() -> int:
+    return fib_sum_lo(40)
