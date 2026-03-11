@@ -14,11 +14,8 @@ The short name is **tython**, which is also the name of the drop-in runner. And 
 
 ## How It Works
 
-```
-.tpy source → Preprocessor → AST → Type Checker → Ownership Checker → C Codegen → GCC -O2 → .so / executable
-```
 
-TurboPython addresses five independent axes of CPython overhead. Each has its own opt-in syntax. See [docs/turbopython_syntax.md](docs/turbopython_syntax.md) for the full language reference.
+TurboPython addresses a number independent axes of CPython overhead. Each has its own opt-in syntax. See [docs/turbopython_syntax.md](docs/turbopython_syntax.md) for the full language reference.
 
 ### 1. Strict Static Typing
 
