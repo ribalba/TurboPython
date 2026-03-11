@@ -4,11 +4,11 @@ A compiled Python dialect that eliminates core sources of CPython overhead — w
 
 TurboPython compiles `.tpy` files to native C via GCC, producing either a shared library (`.so`) callable from Python via `ctypes`, or a standalone executable. New features are strictly opt-in: unannotated code stays valid Python.
 
-## The Name
+This is work in progress. The syntax can still change as we find more things that one could improve.
 
-The name has two references. **Turbo** comes from [Turbo Pascal](https://en.wikipedia.org/wiki/Turbo_Pascal) — Borland's legendary 1980s compiler that made Pascal fast enough to write real software on a home computer, in part by making compilation itself instant. The parallel is intentional: TurboPython aims to make Python fast enough for systems-level work without leaving the language behind. **Python** is there because it stays Python — same syntax, same stdlib, same feel.
+## Difference to other existing projects
 
-The short name is **tython**, which is also the name of the drop-in runner. And also the name of a planet (#lightsaber)
+While there are many projects that try to make python faster. This one is unique in that it extends python with loads of new features that improve spead and that it is a drop in replacement to python. You can just replace `python` with `tython` and start optimizing the places where you know that speed is an issue while keeping the python syntax. Like this migration becomes a breeze.
 
 ---
 
@@ -211,6 +211,13 @@ print(lib.fib(40))  # 102334155 — computed in native code
 ```
 
 ---
+
+## The Name
+
+The name has two references. **Turbo** comes from [Turbo Pascal](https://en.wikipedia.org/wiki/Turbo_Pascal) — Borland's legendary 1980s compiler that made Pascal fast enough to write real software on a home computer, in part by making compilation itself instant. The parallel is intentional: TurboPython aims to make Python fast enough for systems-level work without leaving the language behind. **Python** is there because it stays Python — same syntax, same stdlib, same feel.
+
+The short name is **tython**, which is also the name of the drop-in runner. And also the name of a planet (#lightsaber)
+
 
 ## Benchmarks
 

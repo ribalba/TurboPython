@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turbopython"
+version = "0.1.0"
+description = "A compiled Python dialect that eliminates CPython overhead without sacrificing Python syntax"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = ["compiler", "performance", "native", "c", "jit"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+turbopython = "turbopython.cli:main"
+tython = "turbopython._runner:main"
+
+[project.urls]
+Homepage = "https://github.com/ribalba/TurboPython"
+Repository = "https://github.com/ribalba/TurboPython"
+Issues = "https://github.com/ribalba/TurboPython/issues"
+
+[tool.setuptools.packages.find]
+include = ["turbopython*"]
